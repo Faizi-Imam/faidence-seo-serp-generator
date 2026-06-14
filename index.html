@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Google SERP Preview Tool & JSON-LD Schema Generator | FaidenceSEO</title>
+    <meta name="description" content="Preview how your web page appears in Google search results on desktop and mobile. Generate valid FAQ and Article JSON-LD schema markup.">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        seo: {
+                            50: '#f5f3ff',
+                            100: '#ede9fe',
+                            500: '#8b5cf6',
+                            600: '#7c3aed',
+                            700: '#6d28d9',
+                            900: '#4c1d95',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Outfit', sans-serif; }
+    </style>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-slate-900 text-slate-100 min-h-screen flex flex-col justify-between">
+
+    <!-- Top Alert Bar -->
+    <div class="bg-slate-950 text-slate-400 text-xs py-2 border-b border-slate-800">
+        <div class="max-w-6xl mx-auto px-4 flex justify-between items-center">
+            <div class="flex items-center gap-1.5">
+                <span class="w-2 h-2 bg-violet-500 rounded-full animate-pulse"></span>
+                <span>SEO Serp Simulator & Structured Data Schema Suite</span>
+            </div>
+            <div class="flex gap-4">
+                <span>Google Search Algorithm Updates 2026</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="bg-slate-900/80 backdrop-blur border-b border-slate-800 sticky top-0 z-50 py-4">
+        <div class="max-w-6xl mx-auto px-4 flex justify-between items-center">
+            <a href="index.html" class="flex items-center gap-2 text-xl font-bold text-slate-100">
+                <i data-lucide="globe" class="text-violet-500 w-6 h-6"></i>
+                <span>Faidence<span class="text-violet-500">SEO</span></span>
+            </a>
+            <nav class="hidden md:flex gap-6 text-sm font-medium text-slate-400">
+                <a href="index.html" class="text-slate-100 border-b-2 border-violet-500 pb-1">SERP & Schema</a>
+                <a href="#about" class="hover:text-slate-200">How to Optimize</a>
+                <a href="#faq" class="hover:text-slate-200">SEO FAQ</a>
+            </nav>
+            <a href="#tool" class="bg-violet-600 hover:bg-violet-700 text-white font-semibold text-sm px-4 py-2 rounded-lg transition">
+                Launch Workspace
+            </a>
+        </div>
+    </header>
+
+    <!-- Top Ad Slot (Leaderboard) -->
+    <div class="max-w-4xl mx-auto w-full px-4 my-6">
+        <div class="border border-dashed border-slate-800 bg-slate-950/40 rounded-xl p-4 relative min-h-[90px] flex items-center justify-center text-center">
+            <span class="absolute top-1 left-3 text-[10px] uppercase font-bold text-slate-600 tracking-wider">Sponsored Advertisement</span>
+            <div class="flex flex-col md:flex-row md:items-center justify-between w-full gap-4 px-4">
+                <div class="text-left font-medium">
+                    <span class="bg-amber-500 text-slate-950 text-[10px] font-extrabold px-1.5 py-0.5 rounded mr-2">AD</span>
+                    <strong class="text-sm text-slate-300">Track and Dominate Keywords with 14-Day Free SEO Trial</strong>
+                    <p class="text-xs text-slate-500">Track rankings, analyze competitor backlinks, and optimize pages automatically.</p>
+                </div>
+                <a href="#" class="bg-violet-600 hover:bg-violet-700 text-white font-bold text-xs px-4 py-2 rounded-lg transition whitespace-nowrap">Try Free</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Workspace -->
+    <main class="max-w-6xl mx-auto px-4 w-full flex-1 grid md:grid-cols-12 gap-8 my-4" id="tool">
+        
+        <!-- Inputs Column (Left Side) -->
+        <section class="md:col-span-6 flex flex-col gap-6">
+            
+            <!-- Tab selector for tool action -->
+            <div class="bg-slate-800/80 border border-slate-700/60 rounded-2xl p-6 shadow-xl flex flex-col gap-6">
+                <h3 class="text-sm font-bold text-slate-400 uppercase tracking-wider border-b border-slate-700 pb-2 flex items-center gap-2">
+                    <i data-lucide="edit" class="w-4 h-4 text-violet-400"></i>
+                    <span>1. SERP Meta Editor</span>
+                </h3>
+
+                <!-- Title Input -->
+                <div class="flex flex-col gap-1.5">
+                    <div class="flex justify-between text-xs font-semibold text-slate-300 uppercase">
+                        <label for="meta-title">Page Title (Meta Title)</label>
+                        <span id="title-counter" class="text-slate-500 font-bold">0 / 60 chars</span>
+                    </div>
+                    <input type="text" id="meta-title" value="Best Rental Property Cash Flow Estimator | FaidenceSEO" placeholder="Enter page title..." class="bg-slate-950 border border-slate-700 rounded-lg text-slate-100 px-3 py-2 text-sm font-bold outline-none focus:border-violet-500 transition">
+                </div>
+
+                <!-- URL Input -->
+                <div class="flex flex-col gap-1.5">
+                    <label for="meta-url" class="text-xs font-semibold text-slate-300 uppercase">Page URL</label>
+                    <input type="text" id="meta-url" value="https://www.faidenceseo.com/rental-cash-flow-estimator" placeholder="https://example.com/page" class="bg-slate-950 border border-slate-700 rounded-lg text-slate-100 px-3 py-2 text-sm outline-none focus:border-violet-500 transition font-mono">
+                </div>
+
+                <!-- Description Input -->
+                <div class="flex flex-col gap-1.5">
+                    <div class="flex justify-between text-xs font-semibold text-slate-300 uppercase">
+                        <label for="meta-desc">Meta Description</label>
+                        <span id="desc-counter" class="text-slate-500 font-bold">0 / 160 chars</span>
+                    </div>
+                    <textarea id="meta-desc" rows="3" placeholder="Enter meta description..." class="bg-slate-950 border border-slate-700 rounded-lg text-slate-100 px-3 py-2 text-sm outline-none focus:border-violet-500 transition resize-none leading-relaxed">Calculate monthly cash flow, cap rate, gross yield, and cash-on-cash return for potential rental property investments using our free, professional estimator tool.</textarea>
+                </div>
+            </div>
+
+            <!-- Structured Data Schema Builder -->
+            <div class="bg-slate-800/80 border border-slate-700/60 rounded-2xl p-6 shadow-xl flex flex-col gap-5">
+                <div class="flex justify-between items-center border-b border-slate-700 pb-2">
+                    <h3 class="text-sm font-bold text-slate-400 uppercase tracking-wider flex items-center gap-2">
+                        <i data-lucide="code" class="w-4 h-4 text-violet-400"></i>
+                        <span>2. Schema Markup Generator</span>
+                    </h3>
+                    <select id="schema-type" class="bg-slate-950 border border-slate-700 rounded-md text-slate-200 text-xs px-2 py-1 outline-none font-semibold focus:border-violet-500">
+                        <option value="faq">FAQ Schema</option>
+                        <option value="article">Article Schema</option>
+                    </select>
+                </div>
+
+                <!-- Dynamic FAQ Schema Fields -->
+                <div id="schema-faq-section" class="flex flex-col gap-4">
+                    <div id="faq-items-container" class="flex flex-col gap-4">
+                        <!-- FAQ Item 1 -->
+                        <div class="faq-item bg-slate-900 border border-slate-800 rounded-xl p-4 flex flex-col gap-3 relative">
+                            <span class="text-xxs font-bold text-slate-500 uppercase tracking-wide">FAQ Question #1</span>
+                            <input type="text" placeholder="Enter FAQ Question..." class="faq-q bg-slate-950 border border-slate-700 rounded-lg text-slate-100 px-3 py-1.5 text-xs font-semibold outline-none focus:border-violet-500 transition" value="What is a good cap rate for a rental property?">
+                            <textarea placeholder="Enter FAQ Answer..." rows="2" class="faq-a bg-slate-950 border border-slate-700 rounded-lg text-slate-100 px-3 py-1.5 text-xs outline-none focus:border-violet-500 transition resize-none leading-relaxed">A good capitalization (cap) rate typically ranges between 4% and 10%, depending on the location, property risk levels, and local real estate market conditions.</textarea>
+                        </div>
+                    </div>
+                    <button id="btn-add-faq" class="border border-dashed border-violet-500/40 hover:border-violet-500/80 text-violet-400 hover:text-violet-300 bg-violet-500/5 hover:bg-violet-500/10 text-xs font-bold py-2 rounded-lg transition flex items-center justify-center gap-1.5">
+                        <i data-lucide="plus" class="w-4 h-4"></i> Add FAQ Question
+                    </button>
+                </div>
+
+                <!-- Dynamic Article Schema Fields -->
+                <div id="schema-article-section" class="hidden flex flex-col gap-4">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="flex flex-col gap-1">
+                            <label class="text-xxs font-bold text-slate-400 uppercase" for="art-headline">Headline</label>
+                            <input type="text" id="art-headline" value="Rental Property Cash Flow Analysis Guide" class="bg-slate-950 border border-slate-700 rounded-lg text-slate-100 px-3 py-1.5 text-xs font-bold outline-none focus:border-violet-500">
+                        </div>
+                        <div class="flex flex-col gap-1">
+                            <label class="text-xxs font-bold text-slate-400 uppercase" for="art-author">Author Name</label>
+                            <input type="text" id="art-author" value="Faizi Imam" class="bg-slate-950 border border-slate-700 rounded-lg text-slate-100 px-3 py-1.5 text-xs font-bold outline-none focus:border-violet-500">
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="flex flex-col gap-1">
+                            <label class="text-xxs font-bold text-slate-400 uppercase" for="art-pub">Publisher</label>
+                            <input type="text" id="art-pub" value="FaidenceSEO" class="bg-slate-950 border border-slate-700 rounded-lg text-slate-100 px-3 py-1.5 text-xs font-bold outline-none focus:border-violet-500">
+                        </div>
+                        <div class="flex flex-col gap-1">
+                            <label class="text-xxs font-bold text-slate-400 uppercase" for="art-image">Image URL</label>
+                            <input type="text" id="art-image" value="https://www.faidenceseo.com/images/cover.jpg" class="bg-slate-950 border border-slate-700 rounded-lg text-slate-100 px-3 py-1.5 text-xs outline-none focus:border-violet-500 font-mono">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Preview & Output Column (Right Side) -->
+        <section class="md:col-span-6 flex flex-col gap-6">
+            
+            <!-- Live SERP Simulator Frame -->
+            <div class="bg-slate-800/80 border border-slate-700/60 rounded-2xl p-6 shadow-xl flex flex-col gap-4">
+                <div class="flex justify-between items-center border-b border-slate-700 pb-2">
+                    <h3 class="text-sm font-bold text-slate-400 uppercase tracking-wider flex items-center gap-2">
+                        <i data-lucide="eye" class="w-4 h-4 text-violet-400"></i>
+                        <span>Live Google SERP Preview</span>
+                    </h3>
+                    <div class="grid grid-cols-2 gap-1 p-0.5 bg-slate-950 rounded border border-slate-800">
+                        <button id="btn-desktop" class="bg-violet-600 text-slate-100 text-[10px] px-2.5 py-1 font-bold rounded transition">Desktop</button>
+                        <button id="btn-mobile" class="text-slate-400 hover:text-slate-200 text-[10px] px-2.5 py-1 font-bold rounded transition">Mobile</button>
+                    </div>
+                </div>
+
+                <!-- Google Simulation Box -->
+                <div class="bg-slate-950 border border-slate-800 rounded-xl p-5 font-sans min-h-[140px] flex items-center justify-center">
+                    
+                    <!-- Desktop Simulated Entry -->
+                    <div id="serp-desktop" class="w-full text-left">
+                        <div class="text-slate-400 text-xs flex items-center gap-1 mb-1 font-normal select-none">
+                            <span id="serp-bread-desk" class="truncate font-sans text-[14px]">https://www.faidenceseo.com &rsaquo; rental-cash-flow...</span>
+                            <span class="text-[10px] text-slate-500 font-semibold select-none">&bull; Cached</span>
+                        </div>
+                        <a href="#" class="text-[#1a0dab] hover:underline text-[20px] font-sans leading-[1.3] font-normal block truncate" id="serp-title-desk">
+                            Best Rental Property Cash Flow Estimator | FaidenceSEO
+                        </a>
+                        <p class="text-[#4d5156] text-[14px] leading-[1.58] mt-1 font-sans break-words" id="serp-desc-desk">
+                            Calculate monthly cash flow, cap rate, gross yield, and cash-on-cash return for potential rental property investments using our free, professional estimator tool.
+                        </p>
+                    </div>
+
+                    <!-- Mobile Simulated Entry -->
+                    <div id="serp-mobile" class="hidden w-full text-left bg-slate-950 border border-slate-800/80 rounded-lg p-3">
+                        <div class="flex items-center gap-2 mb-2.5 text-xs select-none">
+                            <div class="w-7 h-7 bg-slate-900 border border-slate-800 rounded-full flex items-center justify-center text-[10px] font-bold text-violet-400 font-mono">
+                                SEO
+                            </div>
+                            <div class="flex flex-col">
+                                <span class="text-slate-200 text-[12px] font-medium leading-tight">FaidenceSEO</span>
+                                <span id="serp-bread-mob" class="text-slate-400 text-[11px] leading-none mt-0.5 truncate">https://www.faidenceseo.com &rsaquo; rental-cash...</span>
+                            </div>
+                        </div>
+                        <a href="#" class="text-[#15c] hover:underline text-[18px] leading-[1.3] font-normal block font-sans" id="serp-title-mob">
+                            Best Rental Property Cash Flow Estimator | FaidenceSEO
+                        </a>
+                        <p class="text-[#4d5156] text-[12px] leading-[1.4] mt-1.5 font-sans break-words" id="serp-desc-mob">
+                            Calculate monthly cash flow, cap rate, gross yield, and cash-on-cash return for potential rental property investments using our free, professional estimator tool.
+                        </p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-1.5 text-slate-500 text-[10px] px-1 font-medium">
+                    <i data-lucide="info" class="w-3.5 h-3.5"></i>
+                    <span>Preview limits are advisory. Adjusters may alter metadata size based on keywords.</span>
+                </div>
+            </div>
+
+            <!-- Structured Data JSON Output -->
+            <div class="bg-slate-800/80 border border-slate-700/60 rounded-2xl p-6 shadow-xl flex flex-col gap-4">
+                <div class="flex justify-between items-center border-b border-slate-700 pb-2">
+                    <h3 class="text-sm font-bold text-slate-400 uppercase tracking-wider flex items-center gap-2">
+                        <i data-lucide="terminal" class="w-4 h-4 text-violet-400"></i>
+                        <span>JSON-LD Schema Markup Output</span>
+                    </h3>
+                    
+                    <!-- Copy Button -->
+                    <button id="btn-copy" class="bg-violet-600 hover:bg-violet-700 text-white font-bold text-xs px-3 py-1.5 rounded-lg transition flex items-center gap-1.5">
+                        <i data-lucide="copy" class="w-3.5 h-3.5"></i> Copy Schema
+                    </button>
+                </div>
+
+                <div class="relative bg-slate-950 border border-slate-800 rounded-xl p-4 font-mono text-xs text-emerald-400 leading-relaxed overflow-x-auto min-h-[180px]">
+                    <pre><code id="schema-output" class="whitespace-pre"></code></pre>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Side-by-side SEO optimization information -->
+    <section class="max-w-6xl mx-auto px-4 w-full py-12 border-t border-slate-800 mt-8" id="about">
+        <div class="grid md:grid-cols-2 gap-8 text-sm leading-relaxed text-slate-400">
+            <div>
+                <h2 class="text-xl font-bold text-slate-100 mb-4 flex items-center gap-2">
+                    <i data-lucide="rocket" class="text-violet-500"></i>
+                    <span>Title & Meta Optimization Guide</span>
+                </h2>
+                <p class="mb-4">Writing optimized title tags and meta descriptions is crucial for maximizing Organic Click-Through Rate (CTR) and boosting search engine positions.</p>
+                <ul class="list-disc pl-5 flex flex-col gap-2.5">
+                    <li><strong>Page Titles (Title Tag):</strong> Keep your page title between 50 and 60 characters. Search engines typically display the first 600 pixels of a title. Place your target keywords at the front and conclude with your brand.</li>
+                    <li><strong>Meta Descriptions:</strong> Write a concise, compelling summary between 120 and 160 characters. A strong meta description should contain your core keyword, target user intent, and include an actionable call-to-action (CTA).</li>
+                    <li><strong>Avoid Truncation:</strong> Going past standard lengths causes Google to truncate your snippet with ellipsis (...), reducing your visual impact and readability on search grids.</li>
+                </ul>
+            </div>
+            
+            <div>
+                <h2 class="text-xl font-bold text-slate-100 mb-4 flex items-center gap-2">
+                    <i data-lucide="server" class="text-violet-500"></i>
+                    <span>What is Schema Markup (Structured Data)?</span>
+                </h2>
+                <p class="mb-4">Structured Data is a standardized code format that webmasters append to their HTML documents, helping search engines crawl, interpret, and catalog the contents of a page efficiently.</p>
+                <p class="mb-4">By generating and embedding <strong>JSON-LD Schema</strong> (Javascript Object Notation for Linked Data), search engines can display rich results (Rich Snippets). Examples include FAQ drop-downs, star review aggregates, breadcrumbs, event details, and product stock levels directly on search pages.</p>
+                <p>This increases search grid real estate, makes listings look much more authoritative, and drives higher quality traffic to your domain.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="bg-slate-950 border-y border-slate-800 py-12" id="faq">
+        <div class="max-w-4xl mx-auto px-4">
+            <h2 class="text-2xl font-bold text-center text-slate-100 mb-8">Structured Data FAQs</h2>
+            <div class="flex flex-col gap-6">
+                <div class="bg-slate-900 border border-slate-800 rounded-xl p-5">
+                    <h4 class="font-bold text-slate-200 mb-2">How do I test my generated JSON-LD Schema?</h4>
+                    <p class="text-sm text-slate-400 leading-relaxed">Copy the generated output and paste it into Google's official <a href="https://search.google.com/test/rich-results" target="_blank" class="text-violet-400 hover:underline">Rich Results Test Tool</a> or the Schema.org Validator to confirm your syntax has no errors or warnings.</p>
+                </div>
+                <div class="bg-slate-900 border border-slate-800 rounded-xl p-5">
+                    <h4 class="font-bold text-slate-200 mb-2">Where do I insert the schema script?</h4>
+                    <p class="text-sm text-slate-400 leading-relaxed">Copy and paste the generated JSON-LD code block anywhere inside your webpage HTML structure. Placing it in either the <code>&lt;head&gt;</code> tag or right before the closing <code>&lt;/body&gt;</code> tag is the recommended industry standard.</p>
+                </div>
+                <div class="bg-slate-900 border border-slate-800 rounded-xl p-5">
+                    <h4 class="font-bold text-slate-200 mb-2">Will adding FAQ schema guarantee FAQ listings on Google?</h4>
+                    <p class="text-sm text-slate-400 leading-relaxed">Google decides when and where to show rich FAQ snippets on SERPs based on page authority, content relevance, user search queries, and algorithm criteria. Having schema code is a prerequisite but does not guarantee rich results.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bottom Ad Slot (Footer Leaderboard) -->
+    <div class="max-w-4xl mx-auto w-full px-4 my-8">
+        <div class="border border-dashed border-slate-800 bg-slate-950/40 rounded-xl p-4 relative min-h-[90px] flex items-center justify-center text-center">
+            <span class="absolute top-1 left-3 text-[10px] uppercase font-bold text-slate-600 tracking-wider">Sponsored Advertisement</span>
+            <div class="flex flex-col md:flex-row md:items-center justify-between w-full gap-4 px-4">
+                <div class="text-left font-medium">
+                    <span class="bg-amber-500 text-slate-950 text-[10px] font-extrabold px-1.5 py-0.5 rounded mr-2">AD</span>
+                    <strong class="text-sm text-slate-300">Boost Search Visibility with Enterprise SEO Optimization Audits</strong>
+                    <p class="text-xs text-slate-500">Uncover crawl errors, broken redirects, schema discrepancies, and slow scripts in seconds.</p>
+                </div>
+                <a href="#" class="bg-violet-600 hover:bg-violet-700 text-white font-bold text-xs px-4 py-2 rounded-lg transition whitespace-nowrap">Audit Site</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-slate-950 border-t border-slate-800 py-10 text-slate-500 text-xs">
+        <div class="max-w-6xl mx-auto px-4 grid md:grid-cols-4 gap-8">
+            <div class="flex flex-col gap-3">
+                <a href="index.html" class="flex items-center gap-2 text-sm font-bold text-slate-100">
+                    <i data-lucide="globe" class="text-violet-500"></i>
+                    <span>Faidence<span class="text-violet-500">SEO</span></span>
+                </a>
+                <p class="leading-relaxed">FaidenceSEO provides modern, high-performance SEO simulation, web performance, and schema generation utilities built for webmasters and digital marketing professionals.</p>
+            </div>
+            <div class="flex flex-col gap-2">
+                <h4 class="font-bold text-slate-300 uppercase tracking-wider text-xxs mb-1">Utilities</h4>
+                <a href="index.html" class="hover:text-slate-300">SERP & Schema Suite</a>
+            </div>
+            <div class="flex flex-col gap-2">
+                <h4 class="font-bold text-slate-300 uppercase tracking-wider text-xxs mb-1">Legal Policies</h4>
+                <a href="privacy.html" class="hover:text-slate-300">Privacy Policy</a>
+                <a href="terms.html" class="hover:text-slate-300">Terms of Service</a>
+                <a href="license.html" class="hover:text-slate-300">License (MIT)</a>
+                <a href="disclaimer.html" class="hover:text-slate-300">Disclaimer</a>
+            </div>
+            <div class="flex flex-col gap-2">
+                <h4 class="font-bold text-slate-300 uppercase tracking-wider text-xxs mb-1">Disclaimer</h4>
+                <p class="leading-relaxed">All SEO metrics, previews, and structural data are guidelines. Actual Google search listings and styling vary based on screen size, location, personalization, and algorithm variables.</p>
+            </div>
+        </div>
+        <div class="max-w-6xl mx-auto px-4 border-t border-slate-900 text-center py-6 mt-8">
+            <p>&copy; 2026 FaidenceSEO. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- JS Logic -->
+    <script>
+        // DOM Elements
+        const inputs = {
+            title: document.getElementById('meta-title'),
+            url: document.getElementById('meta-url'),
+            desc: document.getElementById('meta-desc'),
+            schemaType: document.getElementById('schema-type')
+        };
+
+        const buttons = {
+            desktop: document.getElementById('btn-desktop'),
+            mobile: document.getElementById('btn-mobile'),
+            copy: document.getElementById('btn-copy'),
+            addFaq: document.getElementById('btn-add-faq')
+        };
+
+        const elements = {
+            serpDesktop: document.getElementById('serp-desktop'),
+            serpMobile: document.getElementById('serp-mobile'),
+            titleDesk: document.getElementById('serp-title-desk'),
+            titleMob: document.getElementById('serp-title-mob'),
+            breadDesk: document.getElementById('serp-bread-desk'),
+            breadMob: document.getElementById('serp-bread-mob'),
+            descDesk: document.getElementById('serp-desc-desk'),
+            descMob: document.getElementById('serp-desc-mob'),
+            titleCounter: document.getElementById('title-counter'),
+            descCounter: document.getElementById('desc-counter'),
+            schemaOutput: document.getElementById('schema-output'),
+            faqSection: document.getElementById('schema-faq-section'),
+            articleSection: document.getElementById('schema-article-section'),
+            faqContainer: document.getElementById('faq-items-container')
+        };
+
+        // Article inputs specifically
+        const articleInputs = {
+            headline: document.getElementById('art-headline'),
+            author: document.getElementById('art-author'),
+            pubName: document.getElementById('art-pub'),
+            image: document.getElementById('art-image')
+        };
+
+        // Desktop vs Mobile toggle
+        buttons.desktop.addEventListener('click', () => {
+            buttons.desktop.className = "bg-violet-600 text-slate-100 text-[10px] px-2.5 py-1 font-bold rounded transition";
+            buttons.mobile.className = "text-slate-400 hover:text-slate-200 text-[10px] px-2.5 py-1 font-bold rounded transition";
+            elements.serpDesktop.classList.remove('hidden');
+            elements.serpMobile.classList.add('hidden');
+        });
+
+        buttons.mobile.addEventListener('click', () => {
+            buttons.mobile.className = "bg-violet-600 text-slate-100 text-[10px] px-2.5 py-1 font-bold rounded transition";
+            buttons.desktop.className = "text-slate-400 hover:text-slate-200 text-[10px] px-2.5 py-1 font-bold rounded transition";
+            elements.serpMobile.classList.remove('hidden');
+            elements.serpDesktop.classList.add('hidden');
+        });
+
+        // Add FAQ element dynamic creation
+        buttons.addFaq.addEventListener('click', () => {
+            const count = elements.faqContainer.querySelectorAll('.faq-item').length + 1;
+            const itemHtml = `
+                <div class="faq-item bg-slate-900 border border-slate-800 rounded-xl p-4 flex flex-col gap-3 relative">
+                    <button class="btn-remove-faq absolute top-3 right-3 text-slate-500 hover:text-rose-400 transition">
+                        <i data-lucide="trash-2" class="w-4 h-4"></i>
+                    </button>
+                    <span class="text-xxs font-bold text-slate-500 uppercase tracking-wide">FAQ Question #${count}</span>
+                    <input type="text" placeholder="Enter FAQ Question..." class="faq-q bg-slate-950 border border-slate-700 rounded-lg text-slate-100 px-3 py-1.5 text-xs font-semibold outline-none focus:border-violet-500 transition">
+                    <textarea placeholder="Enter FAQ Answer..." rows="2" class="faq-a bg-slate-950 border border-slate-700 rounded-lg text-slate-100 px-3 py-1.5 text-xs outline-none focus:border-violet-500 transition resize-none leading-relaxed"></textarea>
+                </div>
+            `;
+            const wrapper = document.createElement('div');
+            wrapper.innerHTML = itemHtml;
+            const child = wrapper.firstElementChild;
+            elements.faqContainer.appendChild(child);
+
+            // Bind events for new inputs
+            child.querySelector('.faq-q').addEventListener('input', updateAll);
+            child.querySelector('.faq-a').addEventListener('input', updateAll);
+            child.querySelector('.btn-remove-faq').addEventListener('click', (e) => {
+                child.remove();
+                reindexFaqHeader();
+                updateAll();
+            });
+
+            lucide.createIcons();
+            updateAll();
+        });
+
+        // Reindex FAQ title numbers
+        function reindexFaqHeader() {
+            const items = elements.faqContainer.querySelectorAll('.faq-item');
+            items.forEach((item, index) => {
+                item.querySelector('span').innerText = `FAQ Question #${index + 1}`;
+            });
+        }
+
+        // Schema type select change
+        inputs.schemaType.addEventListener('change', (e) => {
+            if (e.target.value === 'faq') {
+                elements.faqSection.classList.remove('hidden');
+                elements.articleSection.classList.add('hidden');
+            } else {
+                elements.articleSection.classList.remove('hidden');
+                elements.faqSection.classList.add('hidden');
+            }
+            updateAll();
+        });
+
+        // Listeners for standard inputs
+        inputs.title.addEventListener('input', updateAll);
+        inputs.url.addEventListener('input', updateAll);
+        inputs.desc.addEventListener('input', updateAll);
+
+        Object.values(articleInputs).forEach(input => {
+            input.addEventListener('input', updateAll);
+        });
+
+        // FAQ standard initial elements inputs
+        elements.faqContainer.querySelectorAll('.faq-q, .faq-a').forEach(input => {
+            input.addEventListener('input', updateAll);
+        });
+
+        // Copy button trigger
+        buttons.copy.addEventListener('click', () => {
+            const text = elements.schemaOutput.innerText;
+            navigator.clipboard.writeText(text).then(() => {
+                const originalText = buttons.copy.innerHTML;
+                buttons.copy.innerHTML = `<i data-lucide="check" class="w-3.5 h-3.5"></i> Copied!`;
+                buttons.copy.classList.replace('bg-violet-600', 'bg-emerald-600');
+                lucide.createIcons();
+                setTimeout(() => {
+                    buttons.copy.innerHTML = originalText;
+                    buttons.copy.classList.replace('bg-emerald-600', 'bg-violet-600');
+                    lucide.createIcons();
+                }, 2000);
+            });
+        });
+
+        // Format Breadcrumbs visually
+        function formatBreadcrumbs(urlStr) {
+            try {
+                if (!urlStr.startsWith('http://') && !urlStr.startsWith('https://')) {
+                    urlStr = 'https://' + urlStr;
+                }
+                const url = new URL(urlStr);
+                let pathParts = url.pathname.split('/').filter(x => x.length > 0);
+                if (pathParts.length > 0) {
+                    return `${url.origin} &rsaquo; ${pathParts.join(' &rsaquo; ')}`;
+                }
+                return url.origin;
+            } catch (e) {
+                return urlStr;
+            }
+        }
+
+        // Main Update Trigger
+        function updateAll() {
+            const titleVal = inputs.title.value;
+            const urlVal = inputs.url.value;
+            const descVal = inputs.desc.value;
+
+            // Character limits monitoring
+            elements.titleCounter.innerText = `${titleVal.length} / 60 chars`;
+            if (titleVal.length > 60) {
+                elements.titleCounter.className = "text-rose-400 font-bold";
+            } else {
+                elements.titleCounter.className = "text-slate-500 font-bold";
+            }
+
+            elements.descCounter.innerText = `${descVal.length} / 160 chars`;
+            if (descVal.length > 160) {
+                elements.descCounter.className = "text-rose-400 font-bold";
+            } else {
+                elements.descCounter.className = "text-slate-500 font-bold";
+            }
+
+            // Sync with mock search Renders
+            elements.titleDesk.innerText = titleVal || 'Enter page title...';
+            elements.titleMob.innerText = titleVal || 'Enter page title...';
+
+            elements.descDesk.innerText = descVal || 'Enter meta description...';
+            elements.descMob.innerText = descVal || 'Enter meta description...';
+
+            const breadText = formatBreadcrumbs(urlVal || 'https://example.com');
+            elements.breadDesk.innerHTML = breadText;
+            elements.breadMob.innerHTML = breadText;
+
+            // Structured schema JSON generation
+            let schemaJson = {};
+            const activeType = inputs.schemaType.value;
+
+            if (activeType === 'faq') {
+                schemaJson = {
+                    "@context": "https://schema.org",
+                    "@type": "FAQPage",
+                    "mainEntity": []
+                };
+
+                const faqBlocks = elements.faqContainer.querySelectorAll('.faq-item');
+                faqBlocks.forEach(block => {
+                    const qVal = block.querySelector('.faq-q').value;
+                    const aVal = block.querySelector('.faq-a').value;
+                    if (qVal || aVal) {
+                        schemaJson.mainEntity.push({
+                            "@type": "Question",
+                            "name": qVal,
+                            "acceptedAnswer": {
+                                "@type": "Answer",
+                                "text": aVal
+                            }
+                        });
+                    }
+                });
+            } else if (activeType === 'article') {
+                schemaJson = {
+                    "@context": "https://schema.org",
+                    "@type": "NewsArticle",
+                    "headline": articleInputs.headline.value,
+                    "image": [
+                        articleInputs.image.value || "https://example.com/image.jpg"
+                    ],
+                    "datePublished": new Date().toISOString().split('T')[0],
+                    "author": {
+                        "@type": "Person",
+                        "name": articleInputs.author.value
+                    },
+                    "publisher": {
+                        "@type": "Organization",
+                        "name": articleInputs.pubName.value,
+                        "logo": {
+                            "@type": "ImageObject",
+                            "url": "https://example.com/logo.png"
+                        }
+                    }
+                };
+            }
+
+            elements.schemaOutput.innerText = JSON.stringify(schemaJson, null, 4);
+        }
+
+        // Initialize elements
+        lucide.createIcons();
+        updateAll();
+    </script>
+</body>
+</html>
